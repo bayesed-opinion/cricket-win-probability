@@ -1,10 +1,13 @@
 __pycache__/
 *.pyc
+.pytest_cache/
+.ruff_cache/
 .ipynb_checkpoints/
-.env
 venv/
+.venv/
+.env
 .DS_Store
-ipl_male_json/
-X_seq.npy
-y_seq.npy
 Thumbs.db
+
+# Built by src/pipeline.py
+/data/
