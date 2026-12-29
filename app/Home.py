@@ -1,26 +1,22 @@
+import json
+
 import streamlit as st
+from common import RESULTS, setup
 
-st.set_page_config(
-    page_title="AI Cricket Strategy Engine",
-    page_icon="🏏"
+setup("IPL Win Probability")
+
+st.write(
+    "Estimates the chasing team's chance of winning an IPL match from the score, wickets, balls left "
+    "and target. Trained on ball-by-ball data from [Cricsheet](https://cricsheet.org)."
 )
+st.page_link("pages/1_Replay.py", label="Replay a match")
+st.page_link("pages/2_Custom_Prediction.py", label="Predict from a match situation")
+st.page_link("pages/3_Strategy.py", label="Compare bowlers for the next over")
 
-st.title("🏏 AI Cricket Strategy Engine")
-
-st.write("""
-Welcome to the AI Cricket Strategy Engine.
-
-This app uses **Deep Learning on IPL ball-by-ball data**
-to predict match outcomes and recommend strategies.
-
-### Features
-• Replay real IPL matches  
-• Predict custom match situations  
-• Detect turning points  
-• Suggest best bowler  
-• Deep Learning win probability  
-
-Use the sidebar to explore.
-""")
-
-st.success("Built using IPL CricSheet data + PyTorch LSTM + Streamlit.")
+results = json.loads(RESULTS.read_text(encoding="utf-8"))
+score = results["logistic_regression"]
+st.subheader("Accuracy on the 2025 and 2026 seasons")
+left, middle, right = st.columns(3)
+left.metric("Matches", results["matches"]["test"])
+middle.metric("ROC AUC", f"{score['auc']:.2f}")
+right.metric("Brier score", f"{score['brier']:.3f}")
